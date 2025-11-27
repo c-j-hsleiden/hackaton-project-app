@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030617;
+  --foreground: #f4f6ff;
+  --blue-deep: #0c1f4d;
+  --blue-soft: #1e3b8a;
+  --pink-bright: #ff7ab4;
+  --pink-soft: #ffb1d9;
+  --card-bg: rgba(5, 11, 35, 0.85);
+  --card-border: rgba(125, 139, 235, 0.45);
+  --focus-ring: rgba(255, 122, 180, 0.55);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #020413;
+    --foreground: #fdf7ff;
+  }
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at top, #1f3da0, #0a0f28 45%),
+    linear-gradient(135deg, rgba(5, 11, 35, 0.95), rgba(255, 122, 180, 0.08));
+  color: var(--foreground);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+a,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--pink-bright);
+  color: #050b23;
+}
+
+.glass-panel {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  box-shadow: 0 20px 70px rgba(9, 11, 40, 0.5);
+  border-radius: 1.5rem;
+}
+
+.pill-button {
+  border-radius: 999px;
+  border: 1px solid var(--pink-bright);
+  color: var(--pink-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.pill-button:hover {
+  background: var(--pink-bright);
+  color: var(--blue-deep);
+}
+
+.focus-outline:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
